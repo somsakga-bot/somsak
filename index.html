@@ -1,512 +1,463 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+<base target="_top">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>รายงานผลการปฏิบัติของสายตรวจ ภ.จว.ปราจีนบุรี</title>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ระบบตรวจเอกสาร ก.จว.ปราจีนบุรี</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#12284c;--blue:#1f5fa8;--green:#1b7f3b;--orange:#c26a00;--violet:#6b3fa0;--bg:#eef2f7;--ink:#1b2430}
-*{box-sizing:border-box}
-body{margin:0;font-family:Sarabun,sans-serif;background:var(--bg);color:var(--ink)}
-.bar{display:grid;grid-template-columns:repeat(3,minmax(0,190px));justify-content:center;gap:8px;padding:10px 12px;background:#fff;position:sticky;top:0;z-index:500;border-bottom:1px solid #d5dce6}
-.bar button{padding:9px 4px;font-size:.92rem;line-height:1.25}
-button{font:inherit;border:0;border-radius:8px;padding:9px 14px;color:#fff;background:#556;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f5b400}
-.b-green{background:var(--green)}.b-blue{background:var(--blue)}.b-or{background:var(--orange)}.b-vio{background:var(--violet)}
-.hero{position:relative;height:clamp(170px,22vw,260px);background:#8c1c2b;overflow:hidden}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .logo{position:absolute;left:12px;top:10px;height:clamp(64px,10vw,110px);width:auto;border-radius:10px;background:#fff;padding:3px;box-shadow:0 2px 8px #0006}
-.hero .ttl{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 8px;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(140,28,43,.94) 55%)}
-.hero h1{margin:0;font-size:clamp(1.05rem,3.2vw,1.8rem);text-shadow:0 1px 3px #000}
-.hero p{margin:0;font-size:clamp(.8rem,2vw,1rem);opacity:.92}
-main{max-width:1100px;margin:0 auto;padding:14px}
-.view{display:none}.view.on{display:block}
-section{background:#fff;border-radius:12px;padding:14px;margin-bottom:16px;border-top:5px solid var(--blue)}
-section.s-map{border-color:#0e8a8a}section.s-gal{border-color:#8c1c2b}section.s-stat{border-color:var(--orange)}section.s-top{border-color:var(--green)}
-h2{margin:0 0 10px;font-size:1.1rem}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:#e4ebf5;color:var(--navy);padding:7px 11px;border-radius:20px}
-.chips.u4{justify-content:center;max-width:640px;margin:0 auto}.chips.u4 .chip{width:calc((100% - 12px)/3);text-align:center;padding:9px 4px}
-.tot td{background:#fff3cd;font-weight:700}
-.chip.on{background:var(--navy);color:#fff}
-.ctl{display:grid;gap:10px;margin-bottom:10px}.ctl2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}.ctl2 input{width:auto}
-h3{margin:8px 0;font-size:1rem;color:var(--navy)}
-.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.gcard{background:#f6f8fb;border:1px solid #dde3ec;border-radius:8px;overflow:hidden;font-size:.74rem;line-height:1.35}
-.gimgs{display:flex;gap:2px;background:#ddd}
-.gimgs img{flex:1;min-width:0;width:0;aspect-ratio:1;object-fit:cover;cursor:zoom-in;display:block}
-.gcard .gt{padding:5px 6px;word-break:break-word}.gcard .gt b{color:#8c1c2b}
-.gcard .gt a{color:var(--blue)}
-.gcard.hid{display:none}
-@media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#lb{display:none;position:fixed;inset:0;background:#000d;z-index:4000;flex-direction:column;align-items:center;justify-content:center;padding:10px}
-#lb.on{display:flex}
-#lb img{max-width:96vw;max-height:72vh;object-fit:contain;border-radius:6px}
-#lbc{color:#fff;text-align:center;max-width:96vw;margin:10px 0;font-size:.95rem}
-#lb .nav{display:flex;gap:10px}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.kpi div{background:#f2f7f3;border-radius:10px;padding:10px;text-align:center}
-.kpi b{display:block;font-size:1.6rem;color:var(--green)}
-#mapBox{position:relative;height:430px;border-radius:10px;overflow:hidden}
-#mapBox.full{position:fixed;inset:0;height:auto;z-index:1000;border-radius:0}
-#map{height:100%}
-#fsBtn{position:absolute;top:10px;right:10px;z-index:1100;background:var(--navy)}
-.pin{display:block;width:20px;height:20px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e60000;border:2px solid #fff;box-shadow:0 0 4px #000}
-canvas{max-height:340px}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-th,td{border-bottom:1px solid #dde3ec;padding:6px;text-align:left;vertical-align:top}
-th{background:#f0f3f8}
-.pop img{width:84px;height:84px;object-fit:cover;border-radius:6px;margin:2px}
-#modal{display:none;position:fixed;left:50%;top:40px;transform:translateX(-50%);width:min(560px,94vw);max-height:90vh;overflow:auto;background:#fff;border-radius:12px;box-shadow:0 10px 40px #0007;z-index:2000;border-top:5px solid var(--green)}
-#modal.on{display:block}
-#mh{background:var(--green);color:#fff;padding:10px 14px;cursor:move;display:flex;justify-content:space-between;touch-action:none;position:sticky;top:0}
-#mh button{background:#0006;padding:2px 10px}
-form{padding:14px;display:grid;gap:9px}
-label{font-weight:600;font-size:.9rem;display:grid;gap:3px}
-input,select,textarea{font:inherit;padding:8px;border:1px solid #b8c2d1;border-radius:8px;width:100%}
-#camLay{display:none;position:fixed;inset:0;background:#000;z-index:3000;flex-direction:column}
-#camLay.on{display:flex}
-#vid{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
-#camMsg{color:#9cf0b0;text-align:center;padding:6px;min-height:30px}
-.camBar{display:flex;align-items:center;justify-content:space-around;padding:14px 10px 24px;background:#111;color:#fff}
-.shot{width:72px;height:72px;border-radius:50%;background:#fff;border:6px solid #ccc;padding:0}
-.vh{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.lbtn{display:inline-block;background:var(--blue);color:#fff;padding:9px 14px;border-radius:8px;cursor:pointer;font-weight:600}
-.thumbs img{width:80px;height:80px;object-fit:cover;border-radius:8px;margin:3px}
-.hint{font-size:.85rem;color:#556}
-footer{background:#0b4d27;color:#9cf0b0;text-align:center;padding:16px;font-weight:700;font-size:1.1rem}
-@media(max-width:600px){header h1{font-size:1rem}.kpi b{font-size:1.2rem}#mapBox{height:340px}}
-@media print{.gcard.hid{display:block}.bar,#modal,#fsBtn,.noprint{display:none!important}.hero{height:130px}body{background:#fff}section{break-inside:avoid}}
+  :root{
+    --paper:#ffffff; --desk:#eef1f5; --ink:#1b2433; --muted:#5d6b80; --line:#d9dfe8;
+    --red:#d92d20; --red-bg:#fde8e6; --blue:#2f5d9e; --blue-bg:#e6eef9; --amber:#b25e09; --amber-bg:#fdf0dc; --ok:#1b7f4b;
+    --radius:10px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#1d2432; --desk:#121722; --ink:#e8edf5; --muted:#9aa7bb; --line:#2f394c;
+      --red:#ff7a70; --red-bg:#3a1f1f; --blue:#8db4f0; --blue-bg:#1d2c44; --amber:#f0b35c; --amber-bg:#3a2d17; --ok:#5fd394; }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:'IBM Plex Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--desk);color:var(--ink);
+    line-height:1.6;padding:0 0 env(safe-area-inset-bottom,0);-webkit-text-size-adjust:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  header{padding:8px 0 14px}
+  h1{font-size:22px;margin:0 0 2px;font-weight:700}
+  header p{margin:0;color:var(--muted);font-size:14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{flex:1 1 150px;appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;
+    padding:13px 14px;border-radius:var(--radius);cursor:pointer;text-align:center;min-height:48px}
+  .btn:focus-visible,select:focus-visible,summary:focus-visible,.m:focus-visible,.item:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn.primary{color:#2b0b08} }
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  label.field{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+  input#pass{width:100%;font:inherit;padding:11px;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+  select{width:100%;font:inherit;padding:11px;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+  #preview{display:none;margin-top:12px}
+  #finfo{display:none;padding:14px;border:1px dashed var(--line);border-radius:8px;font-weight:600;word-break:break-all}
+  #preview img{width:100%;max-height:420px;object-fit:contain;background:#0001;border-radius:8px;border:1px solid var(--line)}
+  #status{display:none;text-align:center;padding:22px 10px}
+  .spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--red);border-radius:50%;margin:0 auto 10px;animation:sp 0.9s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){ .spin{animation-duration:3s} }
+  .err{display:none;background:var(--red-bg);color:var(--red);border:1px solid var(--red);border-radius:var(--radius);padding:12px;margin-bottom:14px;font-weight:500}
+
+  /* summary */
+  #result{display:none}
+  .sum{display:flex;gap:14px;align-items:center}
+  .score{flex:0 0 76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:700;border:5px solid var(--ok);color:var(--ok)}
+  .score small{display:block;font-size:11px;font-weight:500;margin-top:-6px;color:var(--muted)}
+  .score.mid{border-color:var(--amber);color:var(--amber)} .score.low{border-color:var(--red);color:var(--red)}
+  .sum h2{font-size:16px;margin:0 0 2px}
+  .sum p{margin:0;font-size:14px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-weight:500}
+  .chip b{font-weight:700}
+
+  /* the sheet */
+  h3{font-size:15px;margin:0 0 8px}
+  .sheet{font-size:16px}
+  .ln{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:1px 0;border-bottom:1px dashed transparent;word-break:break-word}
+  .ln .no{color:var(--muted);font-size:11px;text-align:right;padding-top:5px;user-select:none}
+  .ln .tx{white-space:pre-wrap}
+  .ln.has{background:linear-gradient(90deg,var(--red-bg),transparent 60%)}
+  .m{background:var(--red-bg);color:var(--red);font-weight:600;border-radius:3px;padding:0 2px;cursor:pointer;
+    text-decoration:underline wavy var(--red);text-underline-offset:4px;text-decoration-thickness:1.5px}
+  .m sup{font-size:10px;margin-left:2px;font-weight:700}
+  .m.flash,.item.flash{box-shadow:0 0 0 3px var(--red)}
+  .pin{display:inline-block;font-size:12px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--blue-bg);color:var(--blue);font-weight:600;cursor:pointer}
+
+  /* issue list */
+  .item{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;border-radius:6px}
+  .item:first-of-type{border-top:0}
+  .ico{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;background:var(--red-bg);color:var(--red)}
+  .item.layout .ico,.item.official_format .ico{background:var(--blue-bg);color:var(--blue)}
+  .item.punctuation .ico{background:var(--amber-bg);color:var(--amber)}
+  .item .t{font-size:12px;color:var(--muted);font-weight:500}
+  .item .w{font-weight:700;color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
+  .item .s{font-weight:700;color:var(--ok)}
+  .item .r{font-size:14px;color:var(--muted);margin-top:2px}
+  .item .nm{display:inline-block;min-width:20px;text-align:center;font-size:11px;font-weight:700;background:var(--ink);color:var(--paper);border-radius:99px;padding:0 6px;margin-right:4px}
+  .clean{text-align:center;padding:16px;color:var(--ok);font-weight:600}
+  details summary{cursor:pointer;font-weight:600}
+  pre.corr{white-space:pre-wrap;font-family:inherit;margin:10px 0 0;padding:12px;background:var(--desk);border-radius:8px;border:1px solid var(--line)}
+  .note{font-size:12px;color:var(--muted);margin:6px 2px 24px}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  dialog{border:1px solid var(--line);border-radius:14px;padding:0;background:var(--paper);color:var(--ink);width:min(92vw,520px)}
+  dialog::backdrop{background:rgba(0,0,0,.55)}
+  .dlg{padding:16px}
+  .dlg h3{font-size:17px;margin:0 0 12px}
+  .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--paper);
+    border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:10px;cursor:pointer;min-height:56px}
+  .opt:hover{border-color:var(--red)}
+  .opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+  .opt .oi{font-size:24px;flex:0 0 32px;text-align:center}
+  .opt small{color:var(--muted);font-size:12.5px}
+  #camLive{display:none}
+  #vid{width:100%;max-height:60vh;background:#000;border-radius:8px;display:block}
+  #camSel{margin-top:10px}
+  #camErr{color:var(--red);font-weight:500;font-size:14px;margin:0 0 6px}
 </style>
 </head>
 <body>
-<div class="hero">
-  <img class="bg" src="banner.png" alt="" onerror="this.style.display='none'">
-  <img class="logo" src="logo.jpeg" alt="โลโก้ ภ.จว.ปราจีนบุรี" onerror="this.style.display='none'">
-  <div class="ttl"><h1>รายงานผลการปฏิบัติของสายตรวจ</h1><p>ตำรวจภูธรจังหวัดปราจีนบุรี</p></div>
-</div>
-<div class="bar">
-  <button onclick="back()">ย้อนกลับ</button>
-  <button class="b-green" onclick="openForm()">บันทึกรายงาน</button>
-  <button class="b-or" onclick="show('vSum')">สรุปผลรวมทุกหน่วย</button>
-  <button class="b-green" onclick="openPer()">สรุปรายบุคคล</button>
-  <button class="b-vio" onclick="show('vEdit')">แก้ไขข้อมูล</button>
-  <button class="b-blue" onclick="window.print()">พิมพ์รายงาน</button>
-</div>
-<main>
-<div id="vHome" class="view on">
-  <section class="s-top">
-    <h2>เลือกหน่วยรายงาน</h2>
-    <div class="chips u4" id="chips"></div>
-    <div class="kpi"><div><b id="k1">0</b>รายงานทั้งหมดของหน่วย</div><div><b id="k2">0</b>รายงานวันนี้</div><div><b id="k3">0</b>ผู้รายงาน</div></div>
-  </section>
-  <section class="s-map">
-    <h2>แผนที่สถานการณ์การตรวจ</h2>
-    <div id="mapBox"><button id="fsBtn" onclick="fs()">ขยายเต็มจอ</button><div id="map"></div></div>
-  </section>
-  <section class="s-stat">
-    <h2>สถิติการรายงานของผู้รายงานแต่ละคน - <span id="stU"></span></h2>
-    <canvas id="chU"></canvas>
-    <h3>จำนวนครั้งการตรวจตามหัวข้อย่อย (ทั้งหมด)</h3>
-    <div style="overflow:auto"><table id="tU2"></table></div>
-  </section>
-  <section class="s-gal">
-    <h2>ภาพการปฏิบัติของแต่ละ สภ. (เรียงจากล่าสุด)</h2>
-    <div class="noprint ctl2" style="margin-bottom:10px"><select id="gUnit" aria-label="เลือกหน่วย" style="width:auto"></select></div>
-    <div id="gal" class="gal"></div>
-    <p id="gNone" class="hint" style="display:none">ยังไม่มีภาพที่รายงาน</p>
-    <div class="noprint ctl2" style="margin-top:10px"><button type="button" id="gMore" class="b-blue" style="display:none"></button></div>
-  </section>
-</div>
-<div id="vSum" class="view">
-  <section class="s-stat"><h2>สรุปผลการตรวจของทุกหน่วยรายงาน</h2><canvas id="chS"></canvas></section>
-  <section style="overflow:auto"><table id="tS"></table></section>
-</div>
-<div id="vPer" class="view">
-  <section class="s-stat">
-    <h2>สรุปผลการตรวจรายบุคคลของแต่ละ สภ.</h2>
-    <div class="noprint ctl">
-      <select id="pUnit" aria-label="หน่วยรายงาน"></select>
-      <div class="chips" id="pChips">
-        <button type="button" class="chip on" data-p="day">รายวัน</button>
-        <button type="button" class="chip" data-p="week">รายสัปดาห์</button>
-        <button type="button" class="chip" data-p="month">รายเดือน</button>
+<div class="wrap">
+  <header>
+    <h1>ระบบตรวจเอกสาร ก.จว.ปราจีนบุรี</h1>
+    <p>ถ่ายภาพ หรือเลือกไฟล์ Word / Excel / PowerPoint / PDF แล้วกดส่งตรวจ ไทยและอังกฤษ รวมถึงหนังสือราชการ</p>
+  </header>
+
+  <div class="card">
+    <div class="row">
+      <button class="btn" id="btnCam" type="button">ถ่ายภาพ</button>
+      <button class="btn" id="btnPick" type="button">เลือกไฟล์ (รูป / PDF / Word / Excel / PowerPoint)</button>
+    </div>
+    <input id="fileCam" type="file" accept="image/*" capture="environment" hidden>
+    <input id="filePick" type="file" accept="image/*,.pdf,.docx,.xlsx,.pptx,.txt,.csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation" hidden>
+
+    <div id="preview"><img id="pimg" alt="ภาพเอกสารที่เลือก"><div id="finfo"></div></div>
+
+    <label class="field" for="docType">ประเภทเอกสาร</label>
+    <select id="docType">
+      <option value="auto">ให้ระบบดูเอง</option>
+      <option value="official">หนังสือราชการ</option>
+      <option value="general">เอกสารทั่วไป</option>
+    </select>
+
+    <div id="passWrap" style="display:none">
+      <label class="field" for="pass">รหัสผ่านใช้งาน</label>
+      <input id="pass" type="password" autocomplete="current-password" placeholder="รหัสที่ผู้ดูแลระบบกำหนด">
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" id="btnSend" type="button" disabled>ส่งตรวจ</button>
+    </div>
+  </div>
+
+  <div class="err" id="err" role="alert"></div>
+  <div class="card" id="status" role="status"><div class="spin"></div>กำลังอ่านและตรวจเอกสาร ใช้เวลาประมาณ 15-40 วินาที</div>
+
+  <div id="result">
+    <div class="card">
+      <div class="sum">
+        <div class="score" id="score"><div><span id="scoreN">0</span><small>/100</small></div></div>
+        <div><h2 id="docTitle"></h2><p id="sumText"></p></div>
       </div>
-      <div class="ctl2"><button type="button" onclick="shiftPer(-1)">&lt; ก่อนหน้า</button><input type="date" id="pDate" aria-label="เลือกวันที่"><button type="button" onclick="shiftPer(1)">ถัดไป &gt;</button></div>
+      <div class="chips" id="chips"></div>
+      <p class="note" id="logNote" style="margin:10px 0 0"></p>
     </div>
-    <h3 id="pTitle"></h3>
-    <canvas id="chP"></canvas>
-    <div style="overflow:auto"><table id="tP"></table></div>
-    <h3>จำนวนครั้งการตรวจตามหัวข้อย่อย (ช่วงที่เลือก)</h3>
-    <div style="overflow:auto"><table id="tP2"></table></div>
-    <div class="noprint ctl2" style="margin-top:12px"><button type="button" onclick="back()">ย้อนกลับ</button><button type="button" class="b-blue" onclick="window.print()">พิมพ์รายงาน</button></div>
-  </section>
-</div>
-<div id="vEdit" class="view">
-  <section class="s-top"><h2>แก้ไขข้อมูล - <span id="edU"></span></h2><div style="overflow:auto"><table id="tE"></table></div></section>
-</div>
-</main>
-<footer>ตำรวจปราจีนบุรี ยินดีรับใช้ และดูแลประชาชน<div style="font-size:.7rem;font-weight:400;opacity:.6">v13</div></footer>
 
-<div id="lb" role="dialog" aria-label="ดูภาพขยาย" onclick="if(event.target===this)closeLb()"><img id="lbi" alt="ภาพขยาย"><div id="lbc"></div><div class="nav"><button type="button" onclick="lbStep(-1)">&lt; ก่อนหน้า</button><button type="button" onclick="closeLb()">ปิด</button><button type="button" onclick="lbStep(1)">ถัดไป &gt;</button></div></div>
-<div id="camLay"><video id="vid" playsinline muted autoplay></video>
-  <div id="camMsg"></div>
-  <div class="camBar"><button type="button" onclick="closeCam()">ปิดกล้อง</button><button type="button" class="shot" onclick="shoot()" aria-label="ถ่ายภาพ"></button><span id="camCnt"></span></div></div>
-<div id="modal" role="dialog" aria-label="ฟอร์มรายงาน">
-  <div id="mh"><span id="mt">บันทึกรายงานการตรวจ</span><button type="button" onclick="closeForm()">ปิด</button></div>
-  <form id="f" onsubmit="save(event)">
-    <label>หน่วยรายงาน<select id="fUnit" required></select></label>
-    <label>ผู้รายงาน (ตำแหน่ง)<select id="fPos" required></select></label>
-    <input id="fPosX" placeholder="ระบุเขต เช่น สายตรวจเขต 1" style="display:none">
-    <label>เลือกรายชื่อที่เคยบันทึก<select id="fSaved"><option value="">- พิมพ์ใหม่ -</option></select></label>
-    <label>ยศ ชื่อ นามสกุล<input id="fName" required></label>
-    <label>เบอร์โทร<input id="fTel" type="tel" required></label>
-    <label>ชื่อผู้บันทึกข้อมูล (บังคับ)<input id="fRec" required></label>
-    <label>การตรวจ<select id="fType" required></select></label>
-    <label id="lSub" style="display:none">หัวข้อย่อย<select id="fSub"></select></label>
-    <label id="lDet">ระบุ<input id="fDet" required></label>
-    <label>สถานที่<input id="fPlace" required></label>
-    <div>
-      <button type="button" class="b-blue" id="camBtn" onclick="openCam()">บันทึกภาพ (เปิดกล้อง)</button>
-      <label class="lbtn" for="cam" style="background:#667;font-weight:400">เลือกภาพจากเครื่อง</label>
-      <input id="cam" class="vh" type="file" accept="image/*">
-      <div class="thumbs" id="th"></div>
-      <div class="hint" id="dbg" style="color:#8c1c2b"></div>
-      <label>เลขพิกัด (อัตโนมัติ)<input id="fCoord" readonly placeholder="ได้อัตโนมัติเมื่อเปิดกล้อง"></label>
-    <label>สถานที่ถ่ายภาพ (อัตโนมัติ)<input id="fGeo" readonly placeholder="ระบบค้นหาชื่อสถานที่จากพิกัดให้เอง"></label>
-    <div class="hint" id="gps">พิกัดจะบันทึกอัตโนมัติเมื่อถ่ายภาพ (สูงสุด 4 ภาพต่อจุด ภาพจะถูกย่อให้ต่ำกว่า 3 MB)</div>
+    <div class="card">
+      <h3>ข้อความในเอกสาร</h3>
+      <div class="legend"><span><span class="m" style="cursor:default">คำ</span> = จุดที่ผิด (แตะเพื่อดูคำอธิบาย)</span><span><span class="pin">ผังเอกสาร</span> = ปัญหารูปแบบ/การจัดหน้าที่ระบุในบรรทัดนั้น</span></div>
+      <div class="sheet" id="sheet"></div>
     </div>
-    <label>ผลการตรวจสอบเหตุ (ระบุ)<select id="fResSel" class="ph"></select><textarea id="fRes" rows="2"></textarea></label>
-    <label>การจับกุม (ระบุ)<select id="fArrSel" class="ph"></select><textarea id="fArr" rows="2"></textarea></label>
-    <button class="b-green" id="sv">บันทึกข้อมูล</button>
-  </form>
+
+    <div class="card">
+      <h3>รายการที่พบ <span id="cnt" style="color:var(--muted);font-weight:400"></span></h3>
+      <div id="list"></div>
+    </div>
+
+    <div class="card" id="corrCard" style="display:none">
+      <details>
+        <summary>ข้อความฉบับแก้ไข (แก้เฉพาะคำผิด/ไวยากรณ์/วรรคตอน)</summary>
+        <pre class="corr" id="corr"></pre>
+        <div class="row" style="margin-top:10px"><button class="btn" id="btnCopy" type="button">คัดลอกข้อความ</button></div>
+      </details>
+    </div>
+    <p class="note">ผลตรวจเป็นข้อเสนอแนะจากระบบอัตโนมัติ ควรให้ผู้รับผิดชอบตรวจทานอีกครั้งก่อนลงนาม การจัดหน้าประเมินจากภาพถ่ายจึงอาจคลาดเคลื่อน</p>
+  </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<dialog id="camDlg" aria-labelledby="camTtl">
+  <div class="dlg">
+    <h3 id="camTtl">เลือกวิธีนำภาพเข้าระบบ</h3>
+    <div id="camMenu">
+      <p id="camErr" role="alert"></p>
+      <button class="opt" id="optLive" type="button"><span class="oi" aria-hidden="true">📷</span><span><b>เปิดกล้องในหน้านี้</b><br><small>กล้องคอมพิวเตอร์ (เว็บแคม / กล้อง USB) หรือกล้องมือถือ</small></span></button>
+      <button class="opt" id="optMobile" type="button"><span class="oi" aria-hidden="true">📱</span><span><b>ใช้แอปกล้องของมือถือ</b><br><small>เปิดกล้องของเครื่อง ถ่ายแล้วส่งเข้าระบบ</small></span></button>
+      <button class="opt" id="optPick" type="button"><span class="oi" aria-hidden="true">🖼</span><span><b>เลือกรูปจากเครื่อง / อัลบั้ม</b><br><small>เลือกรูปที่มีอยู่แล้ว</small></span></button>
+    </div>
+    <div id="camLive">
+      <video id="vid" playsinline muted autoplay></video>
+      <select id="camSel" aria-label="เลือกกล้อง"></select>
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="btnShot" type="button">ถ่ายภาพ</button>
+        <button class="btn" id="btnBack" type="button">กลับ</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:6px"><button class="btn" id="btnCamClose" type="button">ปิด</button></div>
+  </div>
+</dialog>
+
 <script>
-// ===== ตั้งค่า: วาง URL ของ Apps Script Web App ตรงนี้ =====
-const API = 'https://script.google.com/macros/s/AKfycbzpgkfexF_GTGj9CFVuBBJSZNaLskmqDRQM4kiMNDM2tfw55UjkQPgeG1hvatJ4XT2h/exec';
-// [lat, lng, zoom] - สภ.ที่ผู้ใช้ระบุพิกัดมาแล้ว 4 แห่ง ส่วนที่เหลือเป็นค่าประมาณ ปรับได้
-const UNITS = {
- 'สภ.เมืองปราจีนบุรี':[14.0509,101.3728,13],'สภ.กบินทร์บุรี':[13.9980,101.7160,13],
- 'สภ.ศรีมหาโพธิ':[13.9930,101.4470,13],'สภ.ประจันตคาม':[14.0560,101.5390,13],
- 'สภ.ศรีมโหสถ':[13.9520,101.4020,13],'สภ.บ้านสร้าง':[13.9360,101.2840,13],
- 'สภ.นาดี':[14.1500,101.7600,12],
- 'สภ.ระเบาะไผ่':[13.8574064,101.5351682,13.33],'สภ.สระบัว':[13.8126069,101.6599919,13.5],
- 'สภ.วังตะเคียน':[13.8286729,101.8645303,14.08],'สภ.วังขอนแดง':[14.2219875,101.8922744,16]};
-const POS=['ผกก.สภ.','รอง ผกก.ป','รอง ผกก.สส.','รอง ผกก.สอบสวน','สวป.','สวป.(ชมส.)','สว.สส.','สว.สอบสวน','ร้อยเวร 20','ร้อยเวร 30','สายตรวจจราจร','สายตรวจเขต...ระบุ','ชุดสืบสวน'];
-const TYPES=[
- ['ตรวจสัมพันธ์','ตรวจสัมพันธ์กับ (ระบุ)',null,true,'ตรวจสัมพันธ์กับ (ระบุ)'],
- ['ตรวจเยี่ยม','ตรวจเยี่ยม (ระบุ)',null,true,'ตรวจเยี่ยม (ระบุ)'],
- ['ตรวจสอบเหตุ','ตรวจสอบเหตุ (ระบุ)',null,true,'ตรวจสอบเหตุ (ระบุ)'],
- ['stop walk & talk','stop walk & talk ที่ (ระบุ)',null,true,'stop walk & talk ที่ (ระบุ)'],
- ['การประชุมวิเคราะห์อาชญากรรม','การประชุมวิเคราะห์อาชญากรรม (ระบุ)',null,true,'การประชุมวิเคราะห์อาชญากรรม (ระบุ)'],
- ['การประชุมอบรม/ปล่อยแถวสายตรวจ','รายละเอียด (ถ้ามี)',null,false,'การประชุมอบรม/ปล่อยแถวสายตรวจ'],
- ['ตรวจจุดเสี่ยง','ชื่อสถานที่/รายละเอียด (ถ้ามี)',['ธนาคาร','ร้านทอง','โรงรับจำนำ','ร้านสะดวกซื้อ/ห้างสรรพสินค้า','ปั๊มน้ำมัน','สถานบริการ/สถานประกอบการ','สถานที่เสี่ยงอื่นๆ'],false,'ตรวจจุดเสี่ยง'],
- ['จุดตรวจจุดสกัด','รายละเอียด (ถ้ามี)',['จุดตรวจ ว.43','จุดสกัด'],false,'จุดตรวจจุดสกัด'],
- ['ป้องกันเหตุเกี่ยวกับชีวิตและทรัพย์สิน','รายละเอียด (ถ้ามี)',['ว.10 ทิ้งทุ่นจุดเสี่ยง','ตรวจสอบกล้อง cctv','ทำประวัติกลุ่มเสี่ยง','ตรวจยึดรถต้องสงสัย','ปิดล้อมตรวจค้น','ตีวงสุรา'],false,'ป้องกันเหตุเกี่ยวกับชีวิตและทรัพย์สิน']
-];
-const COL=['#1f5fa8','#1b7f3b','#c26a00','#6b3fa0','#d62839','#0e8a8a','#8a6d00','#d6336c','#495057'];
-let DATA=[],cur=Object.keys(UNITS)[0],map,lay,charts={},photos=[],gpos=null,editId=null,view='vHome';
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const opt=(a,v=a)=>`<option value="${esc(v)}">${esc(a)}</option>`;
+(function(){
+  var CATS = {
+    spelling:{icon:'✗',label:'คำผิด'},
+    grammar:{icon:'!',label:'ไวยากรณ์/ประโยค'},
+    punctuation:{icon:'¶',label:'วรรคตอน'},
+    official_format:{icon:'§',label:'รูปแบบหนังสือราชการ'},
+    layout:{icon:'▣',label:'การจัดหน้า'}
+  };
+  var $ = function(id){return document.getElementById(id)};
+  /* ===== ตั้งค่า =====
+     ใช้ใน Apps Script ได้เลย ไม่ต้องแก้อะไร
+     ถ้านำไฟล์นี้ไปโฮสต์ภายนอก (เพื่อให้เปิดกล้องได้) ให้ใส่ URL ของ Web App (ลงท้าย /exec) ที่ API_URL */
+  var API_URL = '';
+  var IN_GAS = (typeof google !== 'undefined' && google.script && google.script.run) ? true : false;
+  function callCheck(payload, ok, fail){
+    if(IN_GAS){ google.script.run.withSuccessHandler(ok).withFailureHandler(fail).checkDocument(payload); return; }
+    if(!API_URL){ fail(new Error('ยังไม่ได้ใส่ API_URL ในไฟล์ index.html')); return; }
+    var pass = $('pass').value.trim();
+    try{ localStorage.setItem('docpass', pass); }catch(e){}
+    fetch(API_URL, {method:'POST', body: JSON.stringify({passcode: pass, payload: payload})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(j && j.ok) ok(j.result); else fail(new Error((j && j.error) || 'เกิดข้อผิดพลาด')); })
+      .catch(function(e){ fail(new Error('ติดต่อเซิร์ฟเวอร์ไม่ได้: ' + (e && e.message ? e.message : e))); });
+  }
+  if(!IN_GAS){ $('passWrap').style.display = 'block'; try{ $('pass').value = localStorage.getItem('docpass') || ''; }catch(e){} }
 
-// ----- เริ่มต้น -----
-$('fUnit').innerHTML=Object.keys(UNITS).map(u=>opt(u)).join('');
-$('fPos').innerHTML=opt('- เลือก -','')+POS.map(p=>opt(p)).join('');
-$('fType').innerHTML=opt('- เลือก -','')+TYPES.map(t=>opt(t[4],t[0])).join('');
-$('chips').innerHTML=Object.keys(UNITS).map(u=>`<button class="chip" data-u="${u}" onclick="setUnit('${u}')">${u}</button>`).join('');
-map=L.map('map').setView([14.05,101.55],10);
-const sat=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Esri'}).addTo(map);
-const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'OSM'});
-L.control.layers({'ภาพดาวเทียม':sat,'แผนที่ถนน':osm}).addTo(map);
-lay=L.layerGroup().addTo(map);
+  var fileKind = null, fileB64 = null, fileMime = null, fileName = null, lastResult = null;
+  var ICON = {pdf:"📕 PDF",docx:"📘 Word",xlsx:"📗 Excel",pptx:"📙 PowerPoint",text:"📄 ข้อความ",image:"🖼"};
 
-function show(v){view=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));window.scrollTo(0,0);if(v==='vHome')setTimeout(()=>map.invalidateSize(),50);render()}
-function back(){if($('mapBox').classList.contains('full'))return fs();if(view!=='vHome')show('vHome')}
-function fs(){const b=$('mapBox');b.classList.toggle('full');$('fsBtn').textContent=b.classList.contains('full')?'ย่อกลับ':'ขยายเต็มจอ';setTimeout(()=>map.invalidateSize(),50)}
-function setUnit(u){cur=u;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.u===u));const c=UNITS[u];map.setView([c[0],c[1]],c[2]);render()}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
-async function load(){try{const r=await fetch(API+'?t='+Date.now());DATA=await r.json()}catch(e){DATA=[]}render()}
-const post=b=>fetch(API,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
-const pw=()=>sessionStorage.pw||(sessionStorage.pw=prompt('กรอกรหัสผ่านผู้บันทึกข้อมูล')||'');
+  var dlg = $('camDlg'), stream = null;
+  function isMobile(){ return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)); }
+  function openDlg(){ try{ dlg.showModal(); }catch(e){ dlg.setAttribute('open',''); } }
+  function closeDlg(){ stopStream(); try{ dlg.close(); }catch(e){ dlg.removeAttribute('open'); } }
+  function stopStream(){ if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; } }
+  function showMenu(msg){
+    stopStream();
+    $('camLive').style.display = 'none'; $('camMenu').style.display = 'block';
+    $('camErr').textContent = msg || '';
+  }
+  function camFail(err){
+    var n = err && err.name, msg;
+    if(n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError') msg = 'เปิดกล้องไม่ได้ เพราะยังไม่ได้อนุญาต หรือเบราว์เซอร์บล็อกกล้องในหน้านี้ ใช้ตัวเลือกด้านล่างแทนได้';
+    else if(n === 'NotFoundError' || n === 'DevicesNotFoundError') msg = 'ไม่พบกล้องในเครื่องนี้ ใช้ตัวเลือกด้านล่างแทนได้';
+    else if(n === 'NotReadableError' || n === 'TrackStartError') msg = 'กล้องกำลังถูกโปรแกรมอื่นใช้อยู่ ปิดโปรแกรมนั้นก่อน หรือใช้ตัวเลือกด้านล่างแทน';
+    else msg = 'เปิดกล้องในหน้านี้ไม่ได้ ใช้ตัวเลือกด้านล่างแทนได้';
+    showMenu(msg);
+  }
+  function startLive(deviceId){
+    stopStream();
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ camFail({name:'unsupported'}); return; }
+    var size = {width:{ideal:1920}, height:{ideal:1080}};
+    var video = deviceId ? Object.assign({deviceId:{exact:deviceId}}, size) : Object.assign({facingMode:{ideal:'environment'}}, size);
+    navigator.mediaDevices.getUserMedia({video:video, audio:false}).then(function(st){
+      stream = st;
+      var v = $('vid'); v.srcObject = st; if(v.play) v.play();
+      $('camErr').textContent = '';
+      $('camMenu').style.display = 'none'; $('camLive').style.display = 'block';
+      return navigator.mediaDevices.enumerateDevices();
+    }).then(function(devs){
+      if(!devs) return;
+      var cams = devs.filter(function(d){ return d.kind === 'videoinput'; });
+      var cur = stream && stream.getVideoTracks()[0] ? (stream.getVideoTracks()[0].getSettings().deviceId || '') : '';
+      var sel = $('camSel');
+      sel.innerHTML = cams.map(function(c,i){
+        return '<option value="'+esc(c.deviceId)+'"'+(c.deviceId===cur?' selected':'')+'>'+esc(c.label || ('กล้อง '+(i+1)))+'</option>';
+      }).join('');
+      sel.style.display = cams.length > 1 ? 'block' : 'none';
+    }).catch(camFail);
+  }
+  $('btnCam').onclick = function(){
+    showMenu('');
+    $('optMobile').style.display = isMobile() ? 'flex' : 'none';
+    $('optLive').style.display = IN_GAS ? 'none' : 'flex';
+    openDlg();
+  };
+  $('optLive').onclick = function(){ startLive(); };
+  $('optMobile').onclick = function(){ closeDlg(); $('fileCam').click(); };
+  $('optPick').onclick = function(){ closeDlg(); $('filePick').click(); };
+  $('camSel').onchange = function(){ startLive($('camSel').value); };
+  $('btnBack').onclick = function(){ showMenu(''); };
+  $('btnCamClose').onclick = closeDlg;
+  dlg.addEventListener('close', stopStream);
+  $('btnShot').onclick = function(){
+    var v = $('vid');
+    if(!v.videoWidth){ return; }
+    var w = v.videoWidth, h = v.videoHeight, k = Math.min(1, 1800/Math.max(w,h));
+    var c = document.createElement('canvas'); c.width = Math.round(w*k); c.height = Math.round(h*k);
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    var url = c.toDataURL('image/jpeg', 0.88);
+    closeDlg();
+    setFile('image', url.split(',')[1], 'image/jpeg', 'camera.jpg', Math.round(url.length*0.75), url);
+  };
+  $('btnPick').onclick = function(){ $('filePick').click() };
+  $('fileCam').onchange = function(e){ load(e.target.files[0]); e.target.value='' };
+  $('filePick').onchange = function(e){ load(e.target.files[0]); e.target.value='' };
 
-// ----- แสดงผล -----
-const mine=()=>DATA.filter(d=>d.unit===cur);
-function render(){
-  const m=mine(),today=new Date().toISOString().slice(0,10);
-  $('k1').textContent=m.length;$('k2').textContent=m.filter(d=>(d.time||'').startsWith(today)).length;$('k3').textContent=new Set(m.map(d=>d.name)).size;
-  $('stU').textContent=cur;$('edU').textContent=cur;
-  lay.clearLayers();
-  m.forEach(d=>{const la=+d.lat,ln=+d.lng;if(!la||!ln)return;
-    const ph=[d.p1,d.p2,d.p3,d.p4].filter(Boolean).map(p=>`<a href="${esc(p)}" target="_blank"><img src="${esc(p)}"></a>`).join('');
-    L.marker([la,ln],{icon:L.divIcon({className:'',html:'<span class="pin"></span>',iconSize:[20,20],iconAnchor:[10,20]})}).addTo(lay)
-     .bindPopup(`<div class="pop"><b>${esc(d.type)}${d.sub?' › '+esc(d.sub):''}</b> ${esc(d.tdetail)}<br>${esc(d.name)} (${esc(d.pos)})<br>${esc(d.place)}<br>${d.geo?'สถานที่ถ่ายภาพ: '+esc(d.geo)+'<br>':''}${esc(d.time)}<br>ผลตรวจ: ${esc(d.result)||'-'}<br>จับกุม: ${esc(d.arrest)||'-'}<br>${ph}</div>`)});
-  chart('chU',m,'name');$('tU2').innerHTML=subTable(m);
-  const units=Object.keys(UNITS);
-  chart('chS',DATA,'unit',units);
-  renderPer();renderGal();
-  $('tS').innerHTML='<tr><th>หน่วย</th>'+TYPES.map(t=>`<th>${t[0]}</th>`).join('')+'<th>รวม</th></tr>'+units.map(u=>{const r=DATA.filter(d=>d.unit===u);return`<tr><td>${u}</td>`+TYPES.map(t=>`<td>${r.filter(d=>d.type===t[0]).length}</td>`).join('')+`<td><b>${r.length}</b></td></tr>`}).join('')+'<tr class="tot"><td>รวมทุก สภ.</td>'+TYPES.map(t=>`<td>${DATA.filter(d=>d.type===t[0]).length}</td>`).join('')+`<td>${DATA.length}</td></tr>`;
-  $('tE').innerHTML='<tr><th>วันเวลา</th><th>การตรวจ</th><th>ผู้รายงาน</th><th>สถานที่</th><th class="noprint"></th></tr>'+m.slice().reverse().map(d=>`<tr><td>${esc(d.time)}</td><td>${esc(d.type)}${d.sub?' › '+esc(d.sub):''} ${esc(d.tdetail)}</td><td>${esc(d.name)}<br>${esc(d.pos)}</td><td>${esc(d.place)}</td><td class="noprint"><button class="b-blue" onclick="openForm('${d.id}')">แก้ไข</button> <button onclick="del('${d.id}')">ลบ</button></td></tr>`).join('');
-}
-function subTable(rows){
-  const names=[...new Set(rows.filter(r=>r.sub).map(r=>r.name))];
-  if(!names.length)return '<tr><td>ยังไม่มีข้อมูลหัวข้อย่อย</td></tr>';
-  return '<tr><th>ผู้รายงาน</th><th>จำนวนครั้งตามหัวข้อย่อย</th><th>รวม</th></tr>'+names.map(n=>{
-    const x=rows.filter(r=>r.name===n&&r.sub),m={};x.forEach(r=>m[r.sub]=(m[r.sub]||0)+1);
-    return `<tr><td>${esc(n)}</td><td>${Object.entries(m).map(([k,v])=>esc(k)+' <b>'+v+'</b>').join(' · ')}</td><td><b>${x.length}</b></td></tr>`}).join('');
-}
-function chart(id,rows,key,labels){
-  labels=labels||[...new Set(rows.map(r=>r[key]))];
-  if(charts[id])charts[id].destroy();
-  charts[id]=new Chart($(id),{type:'bar',data:{labels,datasets:TYPES.map((t,i)=>({label:t[0],backgroundColor:COL[i],data:labels.map(l=>rows.filter(r=>r[key]===l&&r.type===t[0]).length)}))},
-   options:{responsive:true,scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,ticks:{precision:0}}}}});
-}
-async function del(id){if(!confirm('ยืนยันลบรายการนี้?'))return;const r=await post({act:'del',id,pw:pw()});if(!r.ok){sessionStorage.removeItem('pw');alert(r.msg)}load()}
+  function showErr(msg){ var e=$('err'); e.textContent=msg; e.style.display= msg?'block':'none'; }
 
-// ----- ฟอร์ม -----
-$('fPos').onchange=()=>{$('fPosX').style.display=$('fPos').value.includes('...')?'block':'none';fillSaved()};
-$('fUnit').onchange=fillSaved;
-function fillSaved(){
-  const s=new Map();DATA.filter(d=>d.unit===$('fUnit').value&&d.pos===$('fPos').value).forEach(d=>s.set(d.name,d.tel));
-  $('fSaved').innerHTML=opt('- พิมพ์ใหม่ -','')+[...s].map(([n,t])=>opt(n+' | '+t,n+'|'+t)).join('');
-  if(s.size){const [n,t]=[...s][s.size-1];$('fSaved').value=n+'|'+t;pick()}
-}
-function pick(){const v=$('fSaved').value;if(v){const [n,t]=v.split('|');$('fName').value=n;$('fTel').value=t}}
-$('fSaved').onchange=pick;
-function applyType(sub){
-  const t=TYPES.find(t=>t[0]===$('fType').value),subs=(t&&t[2])||[];
-  $('lDet').firstChild.textContent=t?t[1]:'ระบุ';
-  $('fDet').required=!!(t&&t[3]);
-  $('lSub').style.display=subs.length?'grid':'none';
-  $('fSub').required=subs.length>0;
-  $('fSub').innerHTML=opt('- เลือก -','')+subs.map(x=>opt(x)).join('');
-  if(sub)$('fSub').value=sub;
-}
-$('fType').onchange=()=>applyType();
-function phrases(key){
-  let loc=[];try{loc=JSON.parse(localStorage['ph_'+key]||'[]')}catch(_){}
-  const seen=new Set(),out=[];
-  [...loc,...DATA.slice().reverse().map(d=>d[key])].forEach(t=>{t=(t||'').trim();if(t&&!seen.has(t)){seen.add(t);out.push(t)}});
-  return out.slice(0,30);
-}
-function fillPhrases(){
-  [['result','fResSel','fRes'],['arrest','fArrSel','fArr']].forEach(([k,sel,ta])=>{
-    $(sel).innerHTML=opt('- เลือกข้อความที่เคยบันทึก -','')+phrases(k).map(t=>opt(t.length>60?t.slice(0,60)+'...':t,t)).join('');
-    $(sel).onchange=()=>{if($(sel).value){$(ta).value=$(sel).value;saveDraft()}};
+  function setFile(kind, b64, mime, name, size, previewUrl){
+    fileKind = kind; fileB64 = b64; fileMime = mime; fileName = name;
+    $('preview').style.display = 'block';
+    if(previewUrl){ $('pimg').src = previewUrl; $('pimg').style.display = 'block'; $('finfo').style.display = 'none'; }
+    else { $('pimg').style.display = 'none'; $('finfo').style.display = 'block';
+      $('finfo').textContent = ICON[kind] + '  ' + name + '  (' + Math.max(1,Math.round(size/1024)) + ' KB)'; }
+    $('btnSend').disabled = false;
+    $('result').style.display = 'none';
+  }
+
+  // รูปภาพ: ย่อก่อนส่ง (ด้านยาวสุด 1800px, JPEG)
+  function loadImage(file){
+    var rd = new FileReader();
+    rd.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var max = 1800, w = img.width, h = img.height, k = Math.min(1, max/Math.max(w,h));
+        var c = document.createElement('canvas'); c.width = Math.round(w*k); c.height = Math.round(h*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        var url = c.toDataURL('image/jpeg',0.85);
+        setFile('image', url.split(',')[1], 'image/jpeg', file.name||'photo.jpg', file.size, url);
+      };
+      img.onerror = function(){ showErr('เปิดภาพนี้ไม่ได้ (บางเครื่องเก็บภาพเป็น HEIC) ลองถ่ายใหม่หรือเลือกภาพ JPG/PNG') };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  }
+
+  function load(file){
+    if(!file) return;
+    showErr('');
+    var name = file.name || '', ext = (name.split('.').pop() || '').toLowerCase(), type = file.type || '';
+    if(type.indexOf('image/') === 0 || /^(jpe?g|png|webp|gif|bmp)$/.test(ext)) return loadImage(file);
+    var kind = (ext === 'pdf' || type === 'application/pdf') ? 'pdf'
+             : ext === 'docx' ? 'docx' : ext === 'xlsx' ? 'xlsx' : ext === 'pptx' ? 'pptx'
+             : (ext === 'txt' || ext === 'csv' || type === 'text/plain') ? 'text' : null;
+    if(!kind){
+      showErr((ext === 'doc' || ext === 'xls' || ext === 'ppt')
+        ? 'ไฟล์ .' + ext + ' เป็นรุ่นเก่า ระบบยังไม่รองรับ ให้เปิดใน Word/Excel แล้ว Save As เป็น .docx / .xlsx / .pptx ก่อน'
+        : 'ไม่รองรับไฟล์ชนิดนี้ ใช้ได้: รูปภาพ, PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), .txt, .csv');
+      return;
+    }
+    if(file.size > 12*1024*1024){ showErr('ไฟล์ใหญ่เกิน 12 MB ลองบีบอัดรูปในไฟล์ หรือแยกเป็นไฟล์เล็กลงก่อน'); return; }
+    var rd = new FileReader();
+    rd.onload = function(){ setFile(kind, String(rd.result).split(',')[1], file.type || 'application/octet-stream', name, file.size, null); };
+    rd.onerror = function(){ showErr('อ่านไฟล์ไม่สำเร็จ ลองเลือกใหม่'); };
+    rd.readAsDataURL(file);
+  }
+
+  $('btnSend').onclick = function(){
+    if(!fileB64) return;
+    showErr(''); $('result').style.display='none';
+    $('status').style.display='block'; $('btnSend').disabled = true;
+    callCheck({kind:fileKind, base64:fileB64, mimeType:fileMime, fileName:fileName, docType:$('docType').value},
+      function(r){
+        $('status').style.display='none'; $('btnSend').disabled=false;
+        lastResult = r; render(r);
+      },
+      function(err){
+        $('status').style.display='none'; $('btnSend').disabled=false;
+        showErr((err && err.message) ? err.message : 'เกิดข้อผิดพลาด ลองส่งตรวจอีกครั้ง');
+      });
+  };
+
+  function render(r){
+    if(!r || r.readable===false){
+      showErr((r && r.summary) || 'อ่านเอกสารในภาพไม่ได้ ลองถ่ายใหม่ให้ชัดขึ้น แสงพอ และเห็นทั้งหน้า');
+      return;
+    }
+    var lines = (r.lines||[]).map(String);
+    var issues = (r.issues||[]).map(function(x,i){ x.id=i+1; return x; });
+
+    // หาตำแหน่งของข้อความผิดในแต่ละบรรทัด
+    var marks = lines.map(function(){return []});
+    var pins = lines.map(function(){return []});
+    issues.forEach(function(it){
+      var li = (it.line>=1 && it.line<=lines.length) ? it.line-1 : -1, idx=-1;
+      if(it.wrong){
+        if(li>=0) idx = lines[li].indexOf(it.wrong);
+        if(idx<0){ for(var k=0;k<lines.length;k++){ idx=lines[k].indexOf(it.wrong); if(idx>=0){li=k;break;} } }
+      }
+      if(it.wrong && idx>=0){ marks[li].push({s:idx,e:idx+it.wrong.length,it:it}); it.located=true; it.li=li; }
+      else if(li>=0){ pins[li].push(it); it.li=li; }
+    });
+
+    var corrLines = [], FIX = {spelling:1,grammar:1,punctuation:1};
+    var html = '';
+    lines.forEach(function(text,i){
+      var ms = marks[i].sort(function(a,b){return a.s-b.s}), out='', pos=0, co='', cpos=0;
+      ms.forEach(function(m){
+        if(m.s<pos) return;
+        out += esc(text.slice(pos,m.s));
+        co += text.slice(cpos,m.s) + ((FIX[m.it.category] && m.it.suggestion) ? m.it.suggestion : text.slice(m.s,m.e)); cpos = m.e;
+        out += '<span class="m" tabindex="0" role="button" data-id="'+m.it.id+'">'+esc(text.slice(m.s,m.e))+'<sup>'+m.it.id+'</sup></span>';
+        pos = m.e;
+      });
+      out += esc(text.slice(pos));
+      co += text.slice(cpos); corrLines.push(co);
+      pins[i].forEach(function(it){ out += '<span class="pin" data-id="'+it.id+'">'+CATS[it.category].icon+' '+it.id+'</span>'; });
+      var has = ms.length || pins[i].length;
+      html += '<div class="ln'+(has?' has':'')+'" id="ln'+i+'"><span class="no">'+(i+1)+'</span><span class="tx">'+(out||'&nbsp;')+'</span></div>';
+    });
+    $('sheet').innerHTML = html;
+
+    // รายการ
+    var counts = {};
+    var lh = '';
+    issues.forEach(function(it){
+      if(!CATS[it.category]) it.category='grammar';
+      counts[it.category]=(counts[it.category]||0)+1;
+      var c = CATS[it.category];
+      lh += '<div class="item '+it.category+'" tabindex="0" id="it'+it.id+'" data-id="'+it.id+'">'+
+        '<div class="ico" aria-hidden="true">'+c.icon+'</div><div>'+
+        '<div class="t"><span class="nm">'+it.id+'</span>'+c.label+(it.severity==='warning'?' (ควรตรวจซ้ำ)':'')+(it.li!=null?' · บรรทัด '+(it.li+1):'')+'</div>'+
+        (it.wrong?'<div><span class="w">'+esc(it.wrong)+'</span>'+(it.suggestion?' → <span class="s">'+esc(it.suggestion)+'</span>':'')+'</div>'
+                 :'<div>'+(it.where?esc(it.where)+': ':'')+'<span class="s">'+esc(it.suggestion||'')+'</span></div>')+
+        (it.reason?'<div class="r">'+esc(it.reason)+'</div>':'')+
+        '</div></div>';
+    });
+    $('list').innerHTML = issues.length ? lh : '<div class="clean">ไม่พบข้อผิดพลาด</div>';
+    $('cnt').textContent = issues.length ? '('+issues.length+' จุด)' : '';
+
+    // สรุป
+    var sc = Math.max(0,Math.min(100,Math.round(r.score!=null?r.score:(issues.length?70:100))));
+    $('scoreN').textContent = sc;
+    $('score').className = 'score'+(sc<60?' low':sc<85?' mid':'');
+    $('docTitle').textContent = r.document_type || 'เอกสาร';
+    $('sumText').textContent = (r.summary||'') + (r.truncated?' (ผลตรวจถูกตัดเพราะเอกสารยาว ลองถ่ายทีละหน้า)':'');
+    var chips='';
+    Object.keys(CATS).forEach(function(k){ if(counts[k]) chips += '<span class="chip">'+CATS[k].icon+' '+CATS[k].label+' <b>'+counts[k]+'</b></span>'; });
+    $('chips').innerHTML = chips || '<span class="chip">✓ ผ่าน ไม่พบจุดผิด</span>';
+    $('logNote').textContent = r.logged ? 'บันทึกผลลง Google Sheet แล้ว'
+      : (r.logged === false ? 'บันทึกลง Google Sheet ไม่สำเร็จ: ' + (r.logError || '') : '');
+
+    if(issues.length && corrLines.length){ $('corr').textContent = corrLines.join('\n'); $('corrCard').style.display='block'; } else { $('corrCard').style.display='none'; }
+    $('result').style.display='block';
+    $('result').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  }
+
+  function flash(el){ if(!el) return; el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash')},1400); }
+  function jump(id){
+    var item = $('it'+id); if(item){ item.scrollIntoView({block:'center'}); flash(item); }
+  }
+  // แตะจุดผิดในข้อความ -> ไปที่คำอธิบาย / แตะรายการ -> ไปที่จุดในข้อความ
+  document.addEventListener('click',function(e){
+    var m = e.target.closest('.m[data-id], .pin[data-id]');
+    if(m){ jump(m.getAttribute('data-id')); return; }
+    var it = e.target.closest('.item');
+    if(it){
+      var id = it.getAttribute('data-id');
+      var mk = document.querySelector('.m[data-id="'+id+'"], .pin[data-id="'+id+'"]');
+      if(mk){ mk.scrollIntoView({block:'center'}); flash(mk); }
+    }
   });
-}
-function rememberPhrases(r){
-  [['result',r.result],['arrest',r.arrest]].forEach(([k,v])=>{
-    v=(v||'').trim();if(!v)return;
-    let a=[];try{a=JSON.parse(localStorage['ph_'+k]||'[]')}catch(_){}
-    a=[v,...a.filter(x=>x!==v)].slice(0,30);
-    try{localStorage['ph_'+k]=JSON.stringify(a)}catch(_){}
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Enter' && (e.target.classList.contains('m')||e.target.classList.contains('item'))) e.target.click();
   });
-}
-function openForm(id){
-  editId=id||null;photos=[];gpos=null;$('f').reset();applyType();$('th').innerHTML='';
-  $('fUnit').value=cur;$('mt').textContent=id?'แก้ไขข้อมูลรายงาน':'บันทึกรายงานการตรวจ';
-  $('camBtn').style.display=id?'none':'inline-block';$('cam').previousElementSibling.style.display=id?'none':'inline-block';
-  if(id){const d=DATA.find(x=>x.id===id);
-    $('fUnit').value=d.unit;
-    const base=POS.find(p=>p.includes('...')&&d.pos.startsWith(p.split('...')[0]));
-    $('fPos').value=POS.includes(d.pos)?d.pos:(base||'');$('fPosX').style.display=base&&!POS.includes(d.pos)?'block':'none';if(base&&!POS.includes(d.pos))$('fPosX').value=d.pos;
-    $('fName').value=d.name;$('fTel').value=d.tel;$('fRec').value=d.rec;$('fType').value=d.type;applyType(d.sub);$('fDet').value=d.tdetail;$('fPlace').value=d.place;$('fRes').value=d.result;$('fArr').value=d.arrest;gpos=[+d.lat,+d.lng];$('fCoord').value=d.lat+', '+d.lng;$('fGeo').value=d.geo||''}
-  else $('fRec').value=localStorage.rec||'';
-  fillPhrases();$('modal').classList.add('on');
-}
-const FL=['fCoord','fGeo','fSub','fUnit','fPos','fPosX','fName','fTel','fRec','fType','fDet','fPlace','fRes','fArr'];
-function saveDraft(){
-  if(editId||!$('modal').classList.contains('on'))return;
-  const v={};FL.forEach(i=>v[i]=$(i).value);
-  try{localStorage.draft=JSON.stringify({v,photos,gpos})}catch(_){try{localStorage.draft=JSON.stringify({v,photos:[],gpos})}catch(__){}}
-}
-function restoreDraft(){
-  let d;try{d=JSON.parse(localStorage.draft||'null')}catch(_){}
-  if(!d)return;
-  openForm();FL.forEach(i=>{if(d.v[i]!=null)$(i).value=d.v[i]});
-  $('fPosX').style.display=$('fPos').value.includes('...')?'block':'none';
-  applyType(d.v.fSub);
-  photos=d.photos||[];gpos=d.gpos||null;
-  $('th').innerHTML=photos.map(p=>`<img src="${p}">`).join('');
-  $('gps').textContent=gpos?`พิกัดดาวเทียม ${(+gpos[0]).toFixed(6)}, ${(+gpos[1]).toFixed(6)}`:'พิกัดจะบันทึกอัตโนมัติเมื่อถ่ายภาพ';
-}
-$('f').addEventListener('input',saveDraft);$('f').addEventListener('change',saveDraft);
-function closeForm(){closeCam();$('modal').classList.remove('on');localStorage.removeItem('draft')}
-const dbg=m=>{const e=$('dbg');if(e)e.textContent=m};
-window.addEventListener('error',e=>dbg('ข้อผิดพลาด: '+e.message));
-const raw=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
-const tmo=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('หมดเวลา')),ms))]);
-async function addPhoto(f){
-  dbg('ได้รับไฟล์ภาพ '+Math.round(f.size/1024)+' KB กำลังประมวลผล...');
-  if(photos.length>=4)return alert('บันทึกภาพได้ไม่เกิน 4 ภาพต่อจุด');
-  getPos();
-  let d;
-  try{d=await tmo(shrink(f),20000)}
-  catch(err){
-    dbg('ย่อภาพไม่สำเร็จ ('+err.message+') ใช้ไฟล์เดิม');
-    if(f.size<2.8e6)d=await raw(f);else return dbg('ภาพใหญ่เกินไปและย่อไม่ได้ กรุณาถ่ายใหม่')
-  }
-  photos.push(d);
-  $('th').innerHTML=photos.map(p=>`<img src="${p}">`).join('');
-  dbg('เพิ่มภาพแล้ว '+photos.length+'/4 ('+Math.round(d.length*.75/1024)+' KB)');
-  saveDraft();
-}
-const onCam=async e=>{
-  const inp=e.target,f=inp.files&&inp.files[0];
-  if(!f)return dbg('ไม่ได้รับไฟล์ภาพจากกล้อง กรุณาลองใหม่');
-  try{await addPhoto(f)}catch(err){dbg('ผิดพลาด: '+(err&&err.message||err))}
-  inp.value='';
-};
-$('cam').addEventListener('change',onCam);
-let stream=null;
-async function openCam(){
-  if(photos.length>=4)return alert('บันทึกภาพได้ไม่เกิน 4 ภาพต่อจุด');
-  getPos();
-  try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
-    $('vid').srcObject=stream;await $('vid').play().catch(()=>{});
-    $('camLay').classList.add('on');$('camCnt').textContent=photos.length+'/4';$('camMsg').textContent='';
-  }catch(err){
-    dbg('เปิดกล้องในหน้าเว็บไม่ได้ ('+(err.name||err.message)+') ใช้กล้องของเครื่องแทน');
-    $('cam').setAttribute('capture','environment');$('cam').click();
-  }
-}
-function closeCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;$('camLay').classList.remove('on')}
-function shoot(){
-  const v=$('vid');if(!v.videoWidth)return $('camMsg').textContent='กล้องยังไม่พร้อม รอสักครู่';
-  const sc=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');
-  c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);
-  c.getContext('2d').drawImage(v,0,0,c.width,c.height);
-  let q=.85,d;do{d=c.toDataURL('image/jpeg',q);q-=.1}while(d.length*.75>2.8e6&&q>.3);
-  photos.push(d);
-  $('th').innerHTML=photos.map(p=>`<img src="${p}">`).join('');
-  dbg('เพิ่มภาพแล้ว '+photos.length+'/4 ('+Math.round(d.length*.75/1024)+' KB)');
-  saveDraft();$('camCnt').textContent=photos.length+'/4';
-  if(photos.length>=4)closeCam();else $('camMsg').textContent='บันทึกภาพที่ '+photos.length+' แล้ว ถ่ายต่อหรือกดปิดกล้อง';
-}
-async function geocode(la,ln){
-  $('fGeo').value='กำลังค้นหาชื่อสถานที่...';
-  try{
-    const r=await tmo(fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=th&lat='+la+'&lon='+ln),8000);
-    const j=await r.json();$('fGeo').value=j.display_name||'ไม่พบชื่อสถานที่ (พิกัด '+la.toFixed(6)+', '+ln.toFixed(6)+')';
-  }catch(_){$('fGeo').value='ไม่สามารถระบุชื่อสถานที่ได้ (พิกัด '+la.toFixed(6)+', '+ln.toFixed(6)+')'}
-  saveDraft();
-}
-function getPos(){
-  if(gpos&&!editId)return Promise.resolve(gpos);
-  const ask=hi=>new Promise((ok,no)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:hi,timeout:hi?15000:20000,maximumAge:60000}):no());
-  $('gps').textContent='กำลังอ่านพิกัดดาวเทียม...';
-  return ask(true).catch(()=>ask(false)).then(p=>{gpos=[p.coords.latitude,p.coords.longitude];$('fCoord').value=gpos[0].toFixed(6)+', '+gpos[1].toFixed(6);geocode(gpos[0],gpos[1]);$('gps').textContent=`พิกัดดาวเทียม ${gpos[0].toFixed(6)}, ${gpos[1].toFixed(6)} เวลา ${new Date().toLocaleString('th-TH')}`;return gpos}).catch(()=>{$('gps').textContent='อ่านพิกัดไม่ได้ กรุณาเปิด GPS และอนุญาตตำแหน่งให้เบราว์เซอร์';return null})
-}
-async function shrink(file){
-  let src,w,h;
-  try{src=await createImageBitmap(file,{imageOrientation:'from-image'});w=src.width;h=src.height}
-  catch(_){
-    src=await new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=r.result};r.readAsDataURL(file)});
-    w=src.naturalWidth;h=src.naturalHeight}
-  let sc=Math.min(1,1280/Math.max(w,h)),q=.85,d;const c=document.createElement('canvas');
-  for(;;){c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(src,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);if(d.length*.75<2.8e6||q<.3)break;q-=.1;sc*=.85}
-  return d}
-async function save(e){
-  e.preventDefault();
-  if(!$('fRec').value.trim())return alert('กรุณาใส่ชื่อผู้บันทึกข้อมูล');
-  if(!editId&&!photos.length)return alert('กรุณากดบันทึกภาพอย่างน้อย 1 ภาพ');
-  $('sv').disabled=true;$('sv').textContent='กำลังอ่านพิกัด...';
-  if(!gpos)await getPos();
-  $('sv').disabled=false;$('sv').textContent='บันทึกข้อมูล';
-  if(!gpos)return alert('ยังอ่านพิกัดไม่ได้ กรุณาเปิด GPS ในโทรศัพท์ และกด "อนุญาต" การเข้าถึงตำแหน่งของเว็บนี้ แล้วลองใหม่');
-  if(!editId){
-    const last=DATA.filter(d=>d.unit===$('fUnit').value&&d.rec===$('fRec').value).pop();
-    if(last&&(Date.now()-new Date(last.time.replace(' ','T')+'+07:00'))<300000)return alert('ต้องเว้นระยะการบันทึกอย่างน้อย 5 นาที');
-  }
-  const p=$('fPos').value.includes('...')&&$('fPosX').value?$('fPosX').value:$('fPos').value;
-  const rec={unit:$('fUnit').value,pos:p,name:$('fName').value,tel:$('fTel').value,rec:$('fRec').value,type:$('fType').value,sub:$('fSub').value,tdetail:$('fDet').value,place:$('fPlace').value,lat:gpos[0],lng:gpos[1],result:$('fRes').value,arrest:$('fArr').value,geo:$('fGeo').value,photos};
-  $('sv').disabled=true;$('sv').textContent='กำลังบันทึก...';
-  try{
-    const r=await post({act:editId?'upd':'add',id:editId,rec,pw:pw()});
-    if(!r.ok){sessionStorage.removeItem('pw');alert(r.msg)}
-    else{localStorage.rec=rec.rec;rememberPhrases(rec);closeForm();cur=rec.unit;await load();setUnit(cur)}
-  }catch(x){alert('บันทึกไม่สำเร็จ ตรวจสอบสัญญาณอินเทอร์เน็ต')}
-  $('sv').disabled=false;$('sv').textContent='บันทึกข้อมูล';
-}
 
-// ----- ย้ายฟอร์มได้ -----
-(()=>{const m=$('modal'),h=$('mh');let ox,oy,drag=false;
- h.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;const r=m.getBoundingClientRect();m.style.transform='none';m.style.left=r.left+'px';m.style.top=r.top+'px';ox=e.clientX-r.left;oy=e.clientY-r.top;drag=true;h.setPointerCapture(e.pointerId)};
- h.onpointermove=e=>{if(drag){m.style.left=Math.max(0,e.clientX-ox)+'px';m.style.top=Math.max(0,e.clientY-oy)+'px'}};
- h.onpointerup=()=>drag=false})();
-
-
-// ----- สรุปรายบุคคล รายวัน/สัปดาห์/เดือน -----
-let per='day';
-const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const thDate=t=>{const [y,m,d]=t.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})};
-function perRange(){
-  const [y,m,d]=$('pDate').value.split('-').map(Number),dt=new Date(y,m-1,d);
-  if(per==='day')return[ymd(dt),ymd(dt)];
-  if(per==='week'){const w=(dt.getDay()+6)%7;return[ymd(new Date(y,m-1,d-w)),ymd(new Date(y,m-1,d-w+6))]}
-  return[ymd(new Date(y,m-1,1)),ymd(new Date(y,m,0))];
-}
-function shiftPer(n){
-  const [y,m,d]=$('pDate').value.split('-').map(Number);
-  $('pDate').value=ymd(per==='day'?new Date(y,m-1,d+n):per==='week'?new Date(y,m-1,d+7*n):new Date(y,m-1+n,1));
-  renderPer();
-}
-function openPer(){$('pUnit').value=cur;show('vPer')}
-function renderPer(){
-  if(!$('pDate').value)return;
-  const [a,b]=perRange(),u=$('pUnit').value;
-  const rows=DATA.filter(r=>r.unit===u&&(r.time||'').slice(0,10)>=a&&(r.time||'').slice(0,10)<=b);
-  $('pTitle').textContent=u+' - '+{day:'รายวัน',week:'รายสัปดาห์',month:'รายเดือน'}[per]+' ('+thDate(a)+(a!==b?' ถึง '+thDate(b):'')+') รวม '+rows.length+' ครั้ง'+(rows.length?'':' - ไม่มีข้อมูลในช่วงนี้');
-  chart('chP',rows,'name');$('tP2').innerHTML=subTable(rows);
-  const names=[...new Set(rows.map(r=>r.name))];
-  $('tP').innerHTML='<tr><th>ผู้รายงาน</th>'+TYPES.map(t=>`<th>${t[0]}</th>`).join('')+'<th>รวม</th></tr>'+names.map(n=>{const x=rows.filter(r=>r.name===n);return`<tr><td>${esc(n)}<br><small>${esc(x[0].pos)}</small></td>`+TYPES.map(t=>`<td>${x.filter(r=>r.type===t[0]).length}</td>`).join('')+`<td><b>${x.length}</b></td></tr>`}).join('');
-}
-$('pUnit').innerHTML=Object.keys(UNITS).map(u=>opt(u)).join('');
-$('pDate').value=ymd(new Date());
-$('pUnit').onchange=renderPer;$('pDate').onchange=renderPer;
-document.querySelectorAll('#pChips .chip').forEach(b=>b.onclick=()=>{per=b.dataset.p;document.querySelectorAll('#pChips .chip').forEach(c=>c.classList.toggle('on',c===b));renderPer()});
-
-
-// ----- แกลเลอรีภาพ -----
-let GAL=[],galOpen=false,lbIdx=0,lbPh=0;
-const galPer=()=>innerWidth>700?5:2;
-function renderGal(){
-  const u=$('gUnit').value;
-  GAL=DATA.filter(d=>(!u||d.unit===u)&&[d.p1,d.p2,d.p3,d.p4].some(Boolean)).sort((a,b)=>(b.time||'').localeCompare(a.time||'')).slice(0,200);
-  const lim=galPer()*4;
-  $('gal').innerHTML=GAL.map((d,i)=>{
-    const ph=[d.p1,d.p2,d.p3,d.p4].filter(Boolean);
-    const la=(+d.lat).toFixed(6),ln=(+d.lng).toFixed(6);
-    return `<div class="gcard${!galOpen&&i>=lim?' hid':''}"><div class="gimgs">${ph.slice(0,2).map((p,j)=>`<img src="${esc(p)}" alt="ภาพการตรวจ" loading="lazy" onclick="openLb(${i},${j})" onerror="this.style.display='none'">`).join('')}</div>
-    <div class="gt"><b>${esc(d.unit)}</b><br>${esc(d.time)}<br>${esc(d.type)}${d.sub?' › '+esc(d.sub):''} ${esc(d.tdetail)}<br>ผู้รายงาน: ${esc(d.name)}<br>สถานที่: ${esc(d.place)}${d.geo?'<br>'+esc(d.geo):''}<br>พิกัด: <a href="https://www.google.com/maps?q=${la},${ln}" target="_blank" rel="noopener">${la}, ${ln}</a></div></div>`}).join('');
-  $('gNone').style.display=GAL.length?'none':'block';
-  const m=$('gMore');m.style.display=GAL.length>lim?'inline-block':'none';
-  m.textContent=galOpen?'ซ่อนรายการเก่า (เลื่อนกลับขึ้น)':'ดูรายการเพิ่มเติม ('+(GAL.length-lim)+' รายการ)';
-}
-$('gMore').onclick=()=>{galOpen=!galOpen;renderGal();if(!galOpen)$('gal').scrollIntoView({behavior:'smooth',block:'start'})};
-$('gUnit').innerHTML=opt('ทุกหน่วย','')+Object.keys(UNITS).map(u=>opt(u)).join('');
-$('gUnit').onchange=()=>{galOpen=false;renderGal()};
-addEventListener('resize',()=>renderGal());
-function openLb(i,j){lbIdx=i;lbPh=j;showLb();$('lb').classList.add('on')}
-function showLb(){
-  const d=GAL[lbIdx],ph=[d.p1,d.p2,d.p3,d.p4].filter(Boolean);
-  lbPh=(lbPh+ph.length)%ph.length;
-  $('lbi').src=ph[lbPh];
-  $('lbc').innerHTML=`<b>${esc(d.unit)}</b> ภาพที่ ${lbPh+1}/${ph.length}<br>${esc(d.time)} - ${esc(d.type)}${d.sub?' › '+esc(d.sub):''}<br>สถานที่: ${esc(d.place)}${d.geo?' ('+esc(d.geo)+')':''}<br>พิกัด: ${(+d.lat).toFixed(6)}, ${(+d.lng).toFixed(6)}`;
-}
-function lbStep(n){lbPh+=n;showLb()}
-function closeLb(){$('lb').classList.remove('on');$('lbi').src=''}
-addEventListener('keydown',e=>{if(!$('lb').classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')lbStep(-1);if(e.key==='ArrowRight')lbStep(1)});
-
-// ----- เริ่มทำงาน (ต้องอยู่ท้ายสุด หลังประกาศตัวแปรทั้งหมดแล้ว) -----
-setUnit(cur);load();restoreDraft();
+  $('btnCopy').onclick = function(){
+    var t = $('corr').textContent;
+    var done = function(){ $('btnCopy').textContent='คัดลอกแล้ว'; setTimeout(function(){$('btnCopy').textContent='คัดลอกข้อความ'},1500) };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,function(){}) }
+    else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');done()}catch(x){} document.body.removeChild(ta); }
+  };
+})();
 </script>
 </body>
 </html>
