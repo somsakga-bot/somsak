@@ -223,7 +223,7 @@
   /* ===== ตั้งค่า =====
      ใช้ใน Apps Script ได้เลย ไม่ต้องแก้อะไร
      ถ้านำไฟล์นี้ไปโฮสต์ภายนอก (เพื่อให้เปิดกล้องได้) ให้ใส่ URL ของ Web App (ลงท้าย /exec) ที่ API_URL */
-  var API_URL = '';
+  var API_URL = 'https://script.google.com/macros/s/AKfycbyrlvruTINAH_1QszlkyFPr1djRcRXNjgzWc5RzQB3_YRwIQuu9or-GbPCTlph6OtDrpw/exec';
   var IN_GAS = (typeof google !== 'undefined' && google.script && google.script.run) ? true : false;
   function callServer(action, data, ok, fail){
     if(IN_GAS){
